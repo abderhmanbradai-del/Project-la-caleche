@@ -4,6 +4,7 @@ const cart={};
 // Horaires de commande (0=dimanche ... 5=vendredi, 6=samedi) : [heure d'ouverture, heure de fermeture]
 const HORAIRES={0:[8,23],1:[8,23],2:[8,23],3:[8,23],4:[8,23],5:[15,23],6:[8,23]};
 function ouvert(){
+    return true;
  const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Algiers"}));
  const h=d.getHours()+d.getMinutes()/60,[a,b]=HORAIRES[d.getDay()];
  return h>=a&&h<b;
@@ -31,10 +32,8 @@ async function commander(e){
  const msg=`${f.nom.value} – ${f.tel.value}\n${mode}${mode==="Livraison"?" : "+f.adresse.value:""}\n\n`+l.map(x=>`${x.q} × ${x.n}`).join("\n")+`\n\nTotal : ${da(total)}`+(f.note.value?`\nRemarque : ${f.note.value}`:"");
  try{
   const r=await fetch("https://ntfy.sh/",{method:"POST",body:JSON.stringify({topic:NTFY_TOPIC,title:"Nouvelle commande "+num,message:msg,priority:5,tags:["bell"]})});
-  if(!r.ok)throw 0;
-  alert("Commande "+num+" envoyée ! Nous vous appelons pour confirmer.");location.reload();
- }catch{alert("Erreur d'envoi. Merci de nous appeler.")}
-}
+ if(!r.ok)throw new Error(r.status+" "+await r.text());  alert("Commande "+num+" envoyée ! Nous vous appelons pour confirmer.");location.reload();
+ }catch(err){alert("Erreur d'envoi : "+err.message)}}
 document.addEventListener("DOMContentLoaded",()=>{
  render();
  if(!ouvert()){
