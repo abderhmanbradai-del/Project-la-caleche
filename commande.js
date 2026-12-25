@@ -31,7 +31,7 @@ async function commander(e){
  const total=l.reduce((s,x)=>s+x.p*x.q,0);
  const msg=`${f.nom.value} – ${f.tel.value}\n${mode}${mode==="Livraison"?" : "+f.adresse.value:""}\n\n`+l.map(x=>`${x.q} × ${x.n}`).join("\n")+`\n\nTotal : ${da(total)}`+(f.note.value?`\nRemarque : ${f.note.value}`:"");
  try{
-  const r=await fetch("https://ntfy.sh/",{method:"POST",body:JSON.stringify({topic:NTFY_TOPIC,title:"Nouvelle commande "+num,message:msg,priority:5,tags:["bell"]})});
+   const r=await fetch("/api/commande",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:"Nouvelle commande "+num,message:msg})});
  if(!r.ok)throw new Error(r.status+" "+await r.text());  alert("Commande "+num+" envoyée ! Nous vous appelons pour confirmer.");location.reload();
  }catch(err){alert("Erreur d'envoi : "+err.message)}}
 document.addEventListener("DOMContentLoaded",()=>{
