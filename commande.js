@@ -4,7 +4,6 @@ const cart={};
 // Horaires de commande (0=dimanche ... 5=vendredi, 6=samedi) : [heure d'ouverture, heure de fermeture]
 const HORAIRES={0:[8,23],1:[8,23],2:[8,23],3:[8,23],4:[8,23],5:[15,23],6:[8,23]};
 function ouvert(){
-    return true;
  const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Africa/Algiers"}));
  const h=d.getHours()+d.getMinutes()/60,[a,b]=HORAIRES[d.getDay()];
  return h>=a&&h<b;
